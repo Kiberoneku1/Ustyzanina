@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С 8 марта! Цветы и котики</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fbe9f0 0%, #ffd9e8 100%);
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* контейнер открытки */
+    .card {
+      max-width: 600px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 48px 48px 48px 48px;
+      box-shadow: 0 25px 40px rgba(210, 80, 140, 0.3), 0 0 0 2px #fff8 inset;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(255, 220, 240, 0.9);
+      transition: transform 0.3s ease;
+      z-index: 10;
+      margin: 20px;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #a1356b;
+      text-shadow: 4px 4px 0 #ffc1d6, 6px 6px 0 rgba(255, 255, 255, 0.6);
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+    }
+
+    .emoji-decor {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      margin: 15px 0 10px;
+      filter: drop-shadow(0 8px 6px #fba9c4);
+    }
+
+    .greeting {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #632a46;
+      margin: 20px 0 10px;
+      background: rgba(255, 245, 250, 0.8);
+      padding: 15px 20px;
+      border-radius: 60px;
+      box-shadow: 0 4px 10px rgba(250, 150, 190, 0.5);
+      border: 2px dashed #ffa0c2;
+    }
+
+    .greeting p {
+      margin: 8px 0;
+    }
+
+    .small-note {
+      font-size: 1.3rem;
+      color: #b34e7a;
+      margin: 15px 0 20px;
+      font-style: italic;
+      background: rgba(255, 220, 235, 0.7);
+      border-radius: 30px;
+      padding: 10px;
+    }
+
+    .btn {
+      background: #ff88aa;
+      border: none;
+      border-radius: 60px;
+      padding: 18px 40px;
+      font-size: 2rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 2px 5px #b32b62;
+      box-shadow: 0 10px 0 #b3436e, 0 8px 25px #ff99bb;
+      cursor: pointer;
+      transition: 0.08s linear;
+      margin: 20px 0 15px;
+      border: 2px solid #fff2f7;
+    }
+
+    .btn:active {
+      transform: translateY(8px);
+      box-shadow: 0 2px 0 #b3436e, 0 8px 20px #ff99bb;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #9e2d5f;
+    }
+
+    /* контейнер для падающих эмодзи */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* чтобы не мешать нажатию кнопки */
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .falling-item {
+      position: absolute;
+      font-size: 2.2rem;
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.9;
+      filter: drop-shadow(0 8px 10px rgba(255, 100, 150, 0.5));
+      animation: fall linear infinite;
+      top: -10%;
+      will-change: transform;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    /* копирайт или маленький текст */
+    .footer {
+      margin-top: 25px;
+      font-size: 1.2rem;
+      color: #c95c89;
+      opacity: 0.8;
+    }
+
+    /* немножко эмодзи статично для красоты (но они не падают) */
+    .static-emoji {
+      font-size: 2rem;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>8 марта</h1>
+    <div class="emoji-decor">
+      🌸 🌷 🐱 🌸 🐈 🌷
+    </div>
+    <div class="greeting">
+      <p>С праздником весны!</p>
+      <p>💐 Пусть вокруг цветут цветы 🐾</p>
+      <p>и радуют котики 🌺</p>
+    </div>
+    <div class="small-note">
+      нажми на кнопку — будет сюрприз
+    </div>
+    <button class="btn" id="startFallBtn">🌷 нажми 🌸</button>
+    <div class="static-emoji">
+      😻 🌼 🐈‍⬛ 🌻
+    </div>
+    <div class="footer">
+      с любовью к женщинам и кошкам 💕
+    </div>
+  </div>
+
+  <!-- контейнер для анимации падения -->
+  <div id="confetti-canvas"></div>
+
+  <script>
+    (function() {
+      const canvas = document.getElementById('confetti-canvas');
+      let animationActive = false;
+      let animationFrame = null;
+      let items = []; // массив объектов падающих элементов
+
+      // библиотека эмодзи: цветы и котики (можно добавить ещё)
+      const emojiSet = ['🌸', '🌷', '🌼', '🌺', '🌻', '🌸', '🐱', '🐈', '😺', '😸', '🌹', '💐', '🐈⬛', '😻'];
+
+      // ограничение максимального количества элементов на экране
+      const MAX_ITEMS = 45;
+
+      // класс для падающего элемента
+      class FallingItem {
+        constructor(emoji, x, delay, duration, size) {
+          this.emoji = emoji;
+          this.x = x; // позиция слева в %
+          this.delay = delay; // задержка старта (сек)
+          this.duration = duration; // длительность падения (сек)
+          this.size = size; // размер шрифта (rem)
+          this.element = null;
+        }
+
+        createElement() {
+          const span = document.createElement('div');
+          span.className = 'falling-item';
+          span.textContent = this.emoji;
+          span.style.left = this.x + '%';
+          span.style.animationDelay = this.delay + 's';
+          span.style.animationDuration = this.duration + 's';
+          span.style.fontSize = this.size + 'rem';
+          // небольшой разброс поворота (необязательно, добавим через css)
+          span.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+          return span;
+        }
+      }
+
+      // очистка всех падающих элементов
+      function clearFallingItems() {
+        if (canvas) {
+          canvas.innerHTML = '';
+        }
+        items = [];
+      }
+
+      // остановить анимацию (если нужно) – но мы будем просто генерировать новые элементы по кнопке,
+      // старые при этом удаляются, так что функция остановки не обязательна.
+      function stopFall() {
+        if (animationFrame) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+        clearFallingItems();
+        animationActive = false;
+      }
+
+      // запуск дождя из эмодзи
+      function startFall() {
+        // останавливаем предыдущий дождь, если он был
+        stopFall();
+
+        animationActive = true;
+
+        // генерируем новые элементы
+        const newItemsCount = MAX_ITEMS; 
+        for (let i = 0; i < newItemsCount; i++) {
+          // случайный эмодзи
+          const randomEmoji = emojiSet[Math.floor(Math.random() * emojiSet.length)];
+          // позиция от 2% до 98%
+          const x = Math.random() * 96 + 2;
+          // задержка от 0 до 3 секунд (чтобы не все сразу сыпались)
+          const delay = Math.random() * 2.5;
+          // длительность падения от 4 до 9 секунд
+          const duration = Math.random() * 6 + 4; // 4-10 сек
+          // размер от 1.6rem до 3rem
+          const size = Math.random() * 1.4 + 1.6; // 1.6 - 3.0
+
+          const item = new FallingItem(randomEmoji, x, delay, duration, size);
+          items.push(item);
+        }
+
+        // отрисовываем элементы в DOM
+        items.forEach(item => {
+          const el = item.createElement();
+          item.element = el;
+          if (canvas) {
+            canvas.appendChild(el);
+          }
+        });
+
+        // автоматическая очистка через самый большой duration + задержку + запас
+        // чтобы элементы не накапливались вечно, а также повторный запуск обновляет.
+        // самый большой duration может быть 10 + макс задержка 3 = 13 сек
+        // установим таймер на удаление и перезапуск через 14 секунд (циклично, как дождь)
+        // но лучше создать плавное бесконечное падение: удалять старые элементы,
+        // когда они уходят за экран? но мы используем анимацию и они исчезают opacity,
+        // но остаются в DOM. Для чистоты будем периодически очищать и запускать снова.
+        // Однако по условию: после нажатия начинают падать эмодзи. Можно сделать,
+        // чтобы падали непрерывно (новые запускаются по таймеру), но проще: при нажатии 
+        // запускается ливень, который длится некоторое время и затухает, либо повторяется.
+        // Сделаем эффект "бесконечного дождя": после окончания первого запуска
+        // автоматически перезапускаем дождь с новыми элементами, пока не нажмут снова.
+        // При повторном нажатии старый дождь прекращается и стартует новый (перезапуск).
+
+        // Функция для поддержания активности: удаляем старые элементы через большой интервал
+        // и создаём новые, чтобы дождь не прекращался.
+        function refreshRain() {
+          if (!animationActive) return;
+
+          // удаляем все текущие элементы из DOM
+          clearFallingItems();
+          items = [];
+
+          // создаём новую порцию
+          for (let i = 0; i < MAX_ITEMS; i++) {
+            const randomEmoji = emojiSet[Math.floor(Math.random() * emojiSet.length)];
+            const x = Math.random() * 96 + 2;
+            const delay = Math.random() * 2;
+            const duration = Math.random() * 6 + 4; 
+            const size = Math.random() * 1.4 + 1.6;
+
+            const item = new FallingItem(randomEmoji, x, delay, duration, size);
+            items.push(item);
+          }
+
+          // добавляем в DOM
+          items.forEach(item => {
+            const el = item.createElement();
+            item.element = el;
+            if (canvas) {
+              canvas.appendChild(el);
+            }
+          });
+
+          // планируем следующий refresh через максимальное время анимации + запас
+          // примерно через 12 секунд (самое долгое падение около 10 сек + задержка 2 + запас)
+          if (animationActive) {
+            setTimeout(refreshRain, 13000);
+          }
+        }
+
+        // первый запуск обновления через 13 секунд
+        if (animationActive) {
+          setTimeout(refreshRain, 13000);
+        }
+      }
+
+      // привязываем к кнопке
+      const button = document.getElementById('startFallBtn');
+      if (button) {
+        button.addEventListener('click', (e) => {
+          e.preventDefault();
+          startFall();
+        });
+      }
+
+      // опционально: если хотим, чтобы по загрузке ничего не падало, просто ждём кнопку.
+      // также не забываем очистить при уходе со страницы (но это не обязательно)
+      window.addEventListener('beforeunload', function() {
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+      });
+
+      // если вдруг кнопка не найдена
+      console.log('Открытка готова, жми кнопку!');
+    })();
+  </script>
+</body>
+</html>
